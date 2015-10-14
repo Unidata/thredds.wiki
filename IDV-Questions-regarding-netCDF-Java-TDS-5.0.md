@@ -1,4 +1,4 @@
-= Coverages
+# Coverages
 * Can a coverage be temporarily subset using a “relative time” (i.e. first 5 points in time)?
 
 * Can a Coverage be spatially subset using a ‘resolution’, for example wxh in points?
