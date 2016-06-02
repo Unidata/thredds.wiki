@@ -1,3 +1,5 @@
+Code:
+
 ```java
 import java.io.IOException;
 
@@ -45,4 +47,16 @@ public class CoverageSubsetDemo {
     }
   }
 }
+```
+
+Output:
+
+```bash
+ read tasmin result shape=1872,27,37,
+  composite read section=0:1871,85:111,268:287
+  sectionInResult=0:1871,0:26,0:19
+  composite read section=0:1871,85:111,0:16
+  sectionInResult=0:1871,0:26,20:36
+start=-9.895288 end=14.607330 degrees_north regularPoint resolution=0.942408 (npts=27)
+start=335.000000 end=381.250000 degrees_east regularPoint resolution=1.250000 (npts=37)
 ```
