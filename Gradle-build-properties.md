@@ -69,4 +69,4 @@ All `PRIVATE` values can be found on [the UCAR wiki](https://wiki.ucar.edu/displ
 
 # Command-line
 
-All of the above properties can be set on the command-line, instead of in `gradle.properties`. In fact, that is what we do on Jenkins. You can see it in the "Build->Switches" section of the [thredds5.0 configuration page](https://jenkins-aws.unidata.ucar.edu/job/thredds5.0/configure).
+All of the above properties can be set on the command-line, instead of in `gradle.properties`. In fact, that is what we do on Jenkins. You can see it in the `Build->Switches` section of the [thredds5.0 configuration page](https://jenkins-aws.unidata.ucar.edu/job/thredds5.0/configure).
