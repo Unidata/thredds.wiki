@@ -1,6 +1,6 @@
 # gradle.properties
 
-The `gradle.properties` file is a way to specify options to a Gradle build. It's documented [here](https://docs.gradle.org/current/userguide/build_environment.html). The following are the contents of Christian's `~/.gradle/gradle.properties` file as of 2016-12-02, along with an explanation of what the properties do.
+The `gradle.properties` file is a way to specify options to a Gradle build. It's documented [here](https://docs.gradle.org/current/userguide/build_environment.html). The following are the contents of Christian's `~/.gradle/gradle.properties` file as of 2017-02-03, along with an explanation of what the properties do.
 
 ```
 # For tests annotated with NeedsCdmUnitTest
@@ -29,6 +29,13 @@ coveralls.repo.token=PRIVATE
 
 # For https://sonarqube.com/dashboard/index/thredds
 sonarqube.user.token=PRIVATE
+
+# Enable/disable Gradle daemon.
+org.gradle.daemon=false
+# Debug Gradle itself.
+org.gradle.debug=false
+# Debug tests run by Gradle.
+#systemProp.test.debug=true
 ```
 
 All `PRIVATE` values can be found on [the UCAR wiki](https://wiki.ucar.edu/display/unidata/Gradle+build+properties).
@@ -66,6 +73,12 @@ All `PRIVATE` values can be found on [the UCAR wiki](https://wiki.ucar.edu/displ
 ## SonarQube
 
 `sonarqube.user.token` is the access token associated with our [SonarQube static analysis report](https://sonarqube.com/dashboard/index/thredds). It is used by the `:sonarqube` task to upload new metrics.
+
+## Debugging
+
+* `org.gradle.daemon`: Enable/Disable the Gradle Daemon, which reduces build time. `true` by default, as of Gradle 3.0. When debugging, make sure this is `false`.
+* `org.gradle.debug`: This is for debugging Gradle itself. You can only set breakpoints in Gradle classes and plugin classes, not in DSL blocks.
+* `systemProp.test.debug`: This is for debugging tests run by Gradle. Note that only the *presence* of this property is examined, not it's value. See https://goo.gl/aLOE4M. As a result, setting the value to `false` turns the feature ON just the same as setting it to `true` (or anything else) does. So, to turn it off, we have to comment it out.
 
 # Command-line
 
