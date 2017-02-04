@@ -1,12 +1,10 @@
-# Gretty
-
 [Gretty](https://github.com/akhikhl/gretty) is a feature-rich Gradle plugin for running webapps on embedded servlet containers. So far, `tds`, `d4ts`, and `dtswar` are configured to run on Gretty.
 
-## Tasks
+# Tasks
 
 Gretty adds a [ton of tasks](http://akhikhl.github.io/gretty-doc/Gretty-tasks.html) to the project, but the most interesting ones are named `appXXX`. For a full list of Gretty (and all other) tasks, you can always run `./gradlew tasks`.
 
-### Starting a web-app
+## Starting a web-app
 
 * `appRun`: Starts web-app in-place, in interactive mode. To stop the server, hit `<Any-key> <Return>`. Example: `./gradlew :tds:appRun`.
 * `appStart`: Starts web-app in-place. Similar to `appRun`, but can be run in the background.
@@ -15,11 +13,11 @@ Gretty adds a [ton of tasks](http://akhikhl.github.io/gretty-doc/Gretty-tasks.ht
 * `appRunWar`: Similar to `appRun`, but assembles a WAR first, rather than running the web-app in-place.
 * `appStartWar`: Similar to `appStart`, but assembles a WAR first, rather than running the web-app in-place. Stop with `appStop`.
 
-### Debugging
+## Debugging
 
 Each of the start tasks (excluding `appRestart`) have a corresponding task with "Debug" appended to the name. The debug tasks simply add debugging support to the base tasks. For example, `:dap4:d4ts:appRunDebug` adds debugging to `:dap4:d4ts:appRun`. They will wait for a debugger (like IntelliJ) to be attached before they will execute.
 
-### Integration testing
+## Integration testing
 
 Several projects launch an embedded web-app as part of their integration tests.
 
