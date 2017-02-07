@@ -8,7 +8,7 @@ Currently, the `:tds`, `:opendap:dtswar`, and `:dap4:d4ts` web-apps can be run o
 
 * They all run on Tomcat 8 – v8.0.33 as of 2017-02-06.
 * Log messages from Tomcat – as well as output written to STDOUT and STDERR – are written both to the console and to `$projectDir/build/serverBaseDir_tomcat8/logs`. Log messages from the web-app itself are written elsewhere, depending on the log4j2 config.
-* All system properties passed to the Gradle process are propagated to the Gretty web-apps, as well as to the test executors. The easiest way to set system properties is with [gradle.properties](https://github.com/Unidata/thredds/wiki/Gradle-build-properties), but you can define them on the command-line if you wish.
+* All system properties passed to the Gradle process (except [blacklisted ones](https://github.com/Unidata/thredds/blob/429f1f5cc154e03246398b86f274a29373809521/gradle/any/properties.gradle#L13)) are propagated to the Gretty web-apps, as well as to the test executors. The easiest way to set system properties is with [gradle.properties](https://github.com/Unidata/thredds/wiki/Gradle-build-properties), but you can define them on the command-line if you wish.
 * Test coverage data is recorded for both the client and server portions of our integration tests.
 
 ## Individual web-app configuration
