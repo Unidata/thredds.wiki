@@ -1,4 +1,6 @@
-[Gretty](https://github.com/akhikhl/gretty) is a feature-rich Gradle plugin for running web-apps on embedded servlet containers.
+[Gretty](https://github.com/akhikhl/gretty) is a feature-rich Gradle plugin for running web-apps on embedded servlet containers. The original author did not work on the project for much of 2016 and was unresponsive to issues and pull requests. This led me to create [my own fork](https://github.com/cwardgar/gretty), which we're now using.
+
+Update: A new version of the original Gretty was released on 2017-02-01 and the author hinted at monthly updates going forward. If he is indeed back for good, I'll try to get my fixes into mainline so that we can go back to using it.
 
 # Embedded web-apps in thredds
 
