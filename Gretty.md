@@ -1,4 +1,29 @@
-[Gretty](https://github.com/akhikhl/gretty) is a feature-rich Gradle plugin for running webapps on embedded servlet containers. So far, `tds`, `dtswar`, and `d4ts` are configured to run on Gretty.
+[Gretty](https://github.com/akhikhl/gretty) is a feature-rich Gradle plugin for running web-apps on embedded servlet containers.
+
+# Embedded web-apps in thredds
+
+Currently, the `:tds`, `:opendap:dtswar`, and `:dap4:d4ts` web-apps can be run on Gretty.
+
+## Configuration common to all web-apps
+
+* They all run on Tomcat 8 – v8.0.33 as of 2017-02-06.
+* Log messages from Tomcat – as well as output written to STDOUT and STDERR – are written both to the console and to `$projectDir/build/serverBaseDir_tomcat8/logs`. Log messages from the web-app itself are written elsewhere, depending on the log4j2 config.
+* All system properties passed to the Gradle process are propagated to the Gretty web-apps, as well as to the test executors. The easiest way to set system properties is with [gradle.properties](https://github.com/Unidata/thredds/wiki/Gradle-build-properties), but you can define them on the command-line if you wish.
+* Test coverage data is recorded for both the client and server portions of our integration tests.
+
+## Individual web-app configuration
+
+* `:tds`
+  - Runs at `http://localhost:8081/thredds` and `https://localhost:8443/thredds`.
+  - The embedded Tomcat uses the self-signed certificate in `tds/src/test/resources/auth/keystore` to enable SSL connections. As a result, access to restricted resources (protected datasets and the admin console) is possible. Authorization credentials for those resources are read from `tds/src/test/resources/auth/tomcat-users.xml`.
+  - TDS expects the `tds.content.root.path` system property to be defined.
+  - Log messages from the web-app are written to `tds/src/test/content/thredds/logs`.
+* `:opendap:dtswar`
+  - Runs at `http://localhost:8082/dts`.
+  - Log messages from the web-app are written to `????`. Need to create a log4j2.xml file.
+* `:dap4:d4ts`
+  - Runs at `http://localhost:8083/d4ts`.
+  - Log messages from the web-app are written to `????`. Need to create a log4j2.xml file.
 
 # Tasks
 
@@ -15,24 +40,7 @@ Gretty adds a [ton of tasks](http://akhikhl.github.io/gretty-doc/Gretty-tasks.ht
 
 ## Debugging
 
-Each of the start tasks (excluding `appRestart`) have a corresponding task with "Debug" appended to the name. The debug tasks simply add debugging support to the base tasks. For example, `:dap4:d4ts:appRunDebug` adds debugging to `:dap4:d4ts:appRun`. They will wait for a debugger (like IntelliJ) to be attached before they will execute.
-
-## Embedded webapps in thredds
-
-* `:tds`
-  - Runs at `http://localhost:8081/thredds` and `https://localhost:8443/thredds`.
-  - The embedded Tomcat uses the self-signed certificate in `tds/src/test/resources/auth/keystore` to enable SSL connections. As a result, access to restricted resources (protected datasets and the admin console) is possible. Authorization info for those resources is read from `tds/src/test/resources/auth/tomcat-users.xml`.
-  - TDS expects the `tds.content.root.path` system property to be defined. All system properties passed to the Gradle process are propagated to the Gretty web-apps. The easiest way to do this is in [gradle.properties](https://github.com/Unidata/thredds/wiki/Gradle-build-properties), but you can define it on the command-line if you like.
-  - Tomcat log messages and stdout/stderr output will be written to the console and `tds/build/serverBaseDir_tomcat8/logs`.
-  - TDS log messages will be written to `tds/src/test/content/thredds/logs`.
-* `:opendap:dtswar`
-  - Runs at `http://localhost:8082/dts`.
-  - Tomcat log messages and stdout/stderr output will be written to the console and `opendap/dtswar/build/serverBaseDir_tomcat8/logs`.
-  - DTS log messages will be written to ????. Need to create a log4j2.xml file.
-* `:dap4:d4ts`
-  - Runs at `http://localhost:8083/d4ts`.
-  - Tomcat log messages and stdout/stderr output will be written to the console and `dap4/d4ts/build/serverBaseDir_tomcat8/logs`.
-  - D4TS log messages will be written to ????. Need to create a log4j2.xml file.
+Each of the start tasks (excluding `appRestart`) have a corresponding task with "Debug" appended to the name. The debug tasks simply add debugging support to the base tasks. For example, `:dap4:d4ts:appRunDebug` adds debugging to `:dap4:d4ts:appRun`. They wait for a debugger (like IntelliJ) to be attached before they execute.
 
 ## Integration testing
 
@@ -56,4 +64,8 @@ Several projects launch an embedded web-app as part of their integration tests.
   - Runs integration tests in `:dap4:d4tests:test`.
   - Stops instance in `:dap4:d4tests:appAfterIntegrationTest`.
 
-Out of convenience, we're leaving the embedded web-app running throughout the entire duration of a project's `test` task, even though many tests don't require a running instance. This is especially true with `opendap`--mosts tests don't require `dtswar`. In the future, we could have a separate `integrationTest` task for each project that would ONLY execute tests that needed a running server. The regular unit tests would continue to be run in `test`.
+Out of convenience, we're leaving the embedded web-app running throughout the entire duration of a project's `test` task, even though many tests don't require a running instance. This is especially true with `opendap` – mosts tests don't require `dtswar`. In the future, we could have a separate `integrationTest` task for each project that would ONLY execute tests that needed a running server. The regular unit tests would continue to be run in `test`.
+
+# Possible workflows
+
+Since incorporating Gretty, I've completely stopped running Tomcat from IntelliJ. Instead, for tests that require a running webapp, I'll start the server with Gradle, and then run the test from IntelliJ. This matches how servers are run on Travis an Jenkins, and eliminates weird cases where running from IntelliJ would give unexpected behavior.
