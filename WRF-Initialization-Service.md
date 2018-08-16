@@ -40,3 +40,7 @@ A few extensions to the TDS codebase would need to be made to make this a realit
    This means we need new java code to take data contained within a `NetcdfDataset` object and write it out to a file following the WRF Intermediate File Format.
 
 Once users have their initialization data in the WRF Intermediate File Format, the rest of WRF initialization pipeline can be utilized (that is, `METGRID`). Happy days.
+
+Notes:
+
+The build script for `ungrib` is hard-coded to use `-fconvert=big-endian`. In theory users don't change this. Also, in theory, this can be overwritten by environmental variables, and I know these can get downright crazy and out of control on users systems as they try to get various programs to work. For now, let's assume the intermediate format should be written as `big-endian`. In the future, it might be useful to allow NCSS to return both (using two different `accept` parameters?).
