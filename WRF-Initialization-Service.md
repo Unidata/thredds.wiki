@@ -44,3 +44,5 @@ Once users have their initialization data in the WRF Intermediate File Format, t
 Notes:
 
 The build script for `ungrib` is hard-coded to use `-fconvert=big-endian`. In theory users don't change this. Also, in theory, this can be overwritten by environmental variables, and I know these can get downright crazy and out of control on users systems as they try to get various programs to work. For now, let's assume the intermediate format should be written as `big-endian`. In the future, it might be useful to allow NCSS to return both (using two different `accept` parameters?).
+
+`ungrib` produces an intermediate file for each time step. This means that if a user requests multiple times from `NCSS`, we will need to return multiple files. Perhaps, then, we should always return a tar file which contains one or more intermediate format files? Compression will likely take too long (each intermediate file produced from GFS 0.25 degree output is ~800MB), so tar is probably best? Or, so we skip all of that and only allow single time requests for WRF initialization files from NCSS?
