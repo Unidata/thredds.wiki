@@ -31,8 +31,50 @@ A few extensions to the TDS codebase would need to be made to make this a realit
 
    1. We would need a way for TDS administrators, on a per-dataset level, to define a group of variables that are needed to initialize WRF for a given dataset.
       This would need to happen within the [TDS Configuration Catalogs](https://www.unidata.ucar.edu/software/thredds/current/tds/tutorial/BasicConfigCatalogs.html).
+      Something like:
+      ~~~xml
+      <datasetScan ...>
+        <varsets>
+          <varset name="wrfinit">
+            <variable name="var1" />
+            <variable name="var2" />
+            <variable name="var3" />
+          </varset>
+          <varset name="upper_air">
+            <variable name="Temperature_isobaric" />
+            <variable name="Relative_humidity_isobaric" />
+            <variable name="u-component_of_wind_isobaric" />
+            <variable name="v-component_of_wind_isobaric" />
+          </varset>
+        </varsets>
+      </datasetScan>
+      ~~~
+      or for a feature collection:
+      ~~~xml
+      <dataset ...>
+        <featureCollection ...>
+          <collection ... />
+          <varsets>
+            <varset name="wrfinit">
+              <variable name="var1" />
+              <variable name="var2" />
+              <variable name="var3" />
+            </varset>
+            <varset name="upper_air">
+              <variable name="Temperature_isobaric" />
+              <variable name="Relative_humidity_isobaric" />
+              <variable name="u-component_of_wind_isobaric" />
+              <variable name="v-component_of_wind_isobaric" />
+            </varset>
+          </varsets>
+          ...
+        </featureCollection>
+      </dataset">
+      ~~~
 
    2. The NCSS API would need to be extended to include the option for a user to request a `varset` (for example, `varset=wrfinit`) in lieu of individual variables.
+
+   3. The NCSS `dataset.xml` document will need to advertise the available `varsets`.
   
 2. Allow NCSS to return data in the WRF Intermediate File format
 
