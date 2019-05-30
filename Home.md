@@ -2,7 +2,7 @@ Welcome to the THREDDS Project Wiki!
 
 1. New feature planning
 
-   * [WRF Initialization and TDS Workflow](WRF-Initialization-Service)
+   * [WRF Initialization and TDS Workflow](WRF-Initialization-Workflow-Using-NCSS)
    * [WRF Intermediate File Format Writer Overview and Design](WRF-Intermediate-File-Format-Writer)
 
 2. IDV / netCDF-Java v5 topics
