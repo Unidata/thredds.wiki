@@ -138,4 +138,4 @@ coverageList.add(cc.findCoverageByAttribute("Grib_Variable_Id", "VAR_0-2-2_L100"
 WrfIntermediateFileFormatWriter.write(outfile, coverageList);
 ~~~
 
-At some point in the future (not part of this work), it would be cool to have a command line interface to the new WrfIntermediateFileFormatWriter that takes a `location`, a `vtable` or simple list of variable names, a `namelist.wps` (to get start/end times, domain size in lat/lon), and then writes out the intermediate files using that information.
+At some point in the future (not part of this work), it would be cool to have a command line interface to the new `WrfIntermediateFileFormatWriter` that takes a `location`, a `vtable` or simple list of variable names, a `namelist.wps` (to get start/end times, domain size in lat/lon), and then writes out the intermediate files using that information.
