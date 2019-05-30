@@ -11,7 +11,7 @@ The WRF model can be used to run simulations over a variety of spatial scales, a
 Because of this, it can often be the case that users end up downloading more data than needed to "spin up" the model.
 For example, some users download gridded data that covers the entire globe, only to run the model over a small portion of the continental United States. 
 
-   More often than not, this data is in the GRIB format, as this is the most convenient format for getting data into WPS, at least as thing currently stand.
+More often than not, this data is in the GRIB format, as this is the most convenient format for getting data into WPS, at least as thing currently stand.
 There are very limited options for subsetting such data while keeping the end result in GRIB (thus allowing for existing tools to get the data ready for use by WRF).
 
 Thankfully, the data encoded within the GRIB messages are quickly extracted and put into a temporary file early in the WRF initialization process using the `UNGRIB` program.
@@ -79,7 +79,7 @@ A few extensions to the TDS codebase would need to be made to make this a realit
 2. Allow NCSS to return data in the WRF Intermediate File format
 
    We currently allow the NCSS service to return data in a variety of formats, and we would need one more to accommodate this feature.
-   This means we need new java code to take data contained within a `NetcdfDataset` object and write it out to a file following the WRF Intermediate File Format.
+   This means we need new java code to take data contained within a `Coverage` object and write it out to a file following the WRF Intermediate File Format.
 
 Once users have their initialization data in the WRF Intermediate File Format, the rest of WRF initialization pipeline can be utilized (that is, `METGRID`). Happy days.
 
