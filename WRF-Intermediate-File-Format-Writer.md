@@ -1,6 +1,6 @@
 In order for the TDS to return data in the WRF Intermediate File Format, we will need code that will write to the WRF Intermediate File Format.
-The code to write the WRF Intermediate File Format should take a `NetcdfDataset` object and return...well, up for discussion.
-See the last paragraph [here](https://github.com/unidata/thredds/wiki/WRF-Initialization-Service) for some thoughts.
+The code to write the WRF Intermediate File Format should take a `CoverageCollection` object and return...well, up for discussion.
+See the last paragraph [here](https://github.com/unidata/thredds/wiki/WRF-Initialization-Service) for some thoughts. Probably a `zip` or `tar` file containing the WRF imtermediate Files?
 
 At any rate, in order to make sure we are correctly writing data in the WRF Intermediate File Format, I've put together a collection of example WRF Intermediate File Format data, as well as the original GRIB files used by `ungrib` to create them. They are located on the THREDDS Team Drive in Google Drive, and are stored in a zip file (~21 GiB). The contents of the zip file are as follows:
 
@@ -34,7 +34,7 @@ namelist.wps
 
 ## `full_grib_from_tds/GFS_Global_0p25deg_20180816_0600.grib2`
 
-This is the actual file we will need netCDF-Java to consume (using `NetcdfDataset.openDataset(...)`) to produce the intermediate format files.
+This is the actual file we will need netCDF-Java to consume (using `CoverageDatasetFactory.openCoverageDataset(...)`) to produce the intermediate format files. 
 
 ## `input_grib/*`
 
@@ -67,7 +67,7 @@ Each file in this directory corresponds to a file in the `input_grib/` directory
 
 Not all messages in a GRIB file are used by `ungrib` to create an intermediate format file.
 The parameters needed are stored in `vtable` files, and this is the `vtable` that describes which GRIB messages from the `GFS` are needed to initialize WRF.
-The important enteries in this table are going to be stored in the last four columns of the file:
+The important entries in this table are going to be stored in the last four columns of the file:
 
 ~~~
 |GRIB2|GRIB2|GRIB2|GRIB2|
@@ -76,7 +76,7 @@ The important enteries in this table are going to be stored in the last four col
 
 ## Using the info in a `vtable` to extract messages from a GRIB file using netCDF-java
 
-When using netCDF-Java to read a GRIB file (`NetcdfDataset.openDataset(...)`), these parameters are exposed in the `NetcdfDataset` object as a variable level metadata attribute named `Grib_Variable_Id`.
+When using netCDF-Java to read a GRIB file (`CoverageDatasetFactory.openCoverageDataset(...)`), these parameters are exposed in the `CoverageColletion` object as a coverage level metadata attribute named `Grib_Variable_Id`.
 For example:
 
 ~~~
@@ -98,11 +98,10 @@ var: u-component_of_wind_maximum_wind
 ~~~
 
 The `Grib_Variable_Id` value can be constructed from the `vtable` entries using `VAR_{Discp}-{Catgy}-{Param}_L{Level}`.
-Netcdf-Java has a nice method for finding a variable in a `NetcdfDataset` based on an attribute:
+Netcdf-Java has a nice method for finding a variable in a `CoverageCollection` based on an attribute:
 
 ~~~java
-public Variable findVariableByAttribute(Group g,
-                                        String attName,
+public Variable findCoverageByAttribute(String attName,
                                         String attValue)
 ~~~
 
@@ -113,12 +112,28 @@ However, for the GRIB file used in this example dataset, that value is 11. So, t
 
 ## Notes
 
-As mentioned above, the code to write the WRF Intermediate File Format should take a `NetcdfDataset` object and write it out.
-The assumption is that by the time the `NetcdfDataset` object is passed into the converter code, it's already been subset in the variable, spatial, and temporal domains.
-This will be handled by existing code in the NetcdfSubset Service in combination with the new `varset` feature.
+The code to write the WRF Intermediate File Format should take a list of `CoverageCollection` objects.
+The assumption is that by the time the list of `CoverageCollection` objects is passed into the converter code, the coverage have already been subset in the variable, spatial, and temporal domains, so the writer code needs to iterate over the list of coverage and write out what is there.
+The subsetting will be handled by existing code in the NetcdfSubset Service in combination with the new `varset` feature.
 Essentially, `varset`'s will take the place of the `vtable`. 
 However, when developing the writer, you'll need to do the all of subsetting manually.
 For this sample data, there was no spatial subsetting applied, so that leaves subsetting the variables, and subsetting in the time domain.
+Since each time step will have its own intermediate file, I would not worry about temporal subletting, as you will be able to compare the output files from the new writer to the intermediate files in zip file from the THREDDS team drive.
 
-I would suggest working with a single time to begin with.
-In this case, the goal would be to use the file `input_grib/kwbc_20180816_0600_F0.grib2` and the information in the `vtable` to produce the equivalent of `intermediate_format/FILE:2018-08-16_06`.
+For development purposes, the goal would be to use the file `input_grib/kwbc_20180816_0600_F0.grib2` and the information in the `vtable` to produce the equivalent of `intermediate_format/FILE:2018-08-16_06`. End the end, we want something like this:
+
+~~~java
+String location = "<path>/input_grib/kwbc_20180816_0600_F0.grib2";
+Optional<FeatureDatasetCoverage> featureDatasetCoverage = CoverageDatasetFactory.openCoverageDataset(location);
+CoverageCollection cc = featureDatasetCoverage.get().getSingleCoverageCollection();
+// make a list of coverages we want to be written out into the WRF intermediate file format
+List<Coverage> coverageList = new ArrayList();
+coverageList.add(cc.findCoverageByAttribute("Grib_Variable_Id", "VAR_0-2-2_L100"))
+// add more coverages based on the vtable in the zip file
+...
+// magic in need of a wizard - this call should produce a zip (or tar?) file containing the equivalent of 
+// the intermediate_format files contained in the zip file from the THREDDS Team Drive in Google Drive
+// For this specific example, the zip (or tar) file should contain one intermediate file that is the same as 
+// intermediate_format/FILE:2018-08-16_06
+WrfIntermediateFileFormatWriter.write(outfile, coverageList);
+~~~
