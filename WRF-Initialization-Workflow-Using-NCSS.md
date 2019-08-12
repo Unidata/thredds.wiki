@@ -5,7 +5,7 @@ The WRF initialization process for running non-idealized simulations can be done
 * `METGRID`
 
 `METGRID` uses output from both `UNGRIB` and `GEOGRID` to create a file that can be used to initialize WRF; `UNGRIB` and `GEOGRID` are independent of each other. 
-More details concerning the WPS workflow can be found [here](http://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/index.html).
+More details concerning the WPS workflow can be found [here](http://www2.mmm.ucar.edu/wrf/OnLineTutorial/index.php).
 
 The WRF model can be used to run simulations over a variety of spatial scales, and can use information about atmospheric conditions from a number of points in time.
 Because of this, it can often be the case that users end up downloading more data than needed to "spin up" the model.
