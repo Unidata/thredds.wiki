@@ -1,3 +1,5 @@
+These are notes from the design meeting, along with new questions/issues:
+
 # Mapping to the WRF intermediate file
 | WRF File Identifier | Coverage Object Data         
 |---------------------|---------------------------------|
@@ -42,9 +44,16 @@
 8. Depends of the forcast time and level time, coverage.read(for this time, for this level)
 
 # Required Fields for WRF ungrib processing:
-This link provides the answer (kind of): http://www2.mmm.ucar.edu/wrf/users/docs/user_guide_V3/users_guide_chap3.htm#_Required_Meteorological_Fields
+We are going to ensure that the "required fields" are present as coverage objects before we create the intermediate file.  What are those fields?
 
-This link a little more succinct:
-http://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/UNGRIB/ungrib_req_fields.php
+This link provides the a hint at the [answer](http://www2.mmm.ucar.edu/wrf/users/docs/user_guide_V3/users_guide_chap3.htm#_Required_Meteorological_Fields).
 
-What needs to be done is see how these match with the Coverage objects. 
+A more succinct [list](http://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/UNGRIB/ungrib_req_fields.php).
+
+What needs to be done is see how these match with the Coverage objects.  For example, there are several fields with <b>Temperature</b>. In an example GRIB file, there are "Temperature_isobaric", "Temperature_sigma", "Temperature_tropopause", "Temperature_maximum_wind" among others.
+<ol>
+<li>Is only one "Temperature" needed?  If so which one?
+<li>Is Temperature_isobaric only needed if "v-component_of_wind_isobaric" is also found in the dataset?
+<li>It appears that Temperature, u and v components of wind, geopotential height and RH, are these to be grouped together by pressure values?
+<li>The full set of 3d and 2d objects have to be included (i.e. the intermedate file must have both, or can it contain only 3d or 2d)?
+</ol>
