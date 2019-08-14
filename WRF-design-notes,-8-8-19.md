@@ -22,7 +22,8 @@
  
 3.  Perhaps a command line flag, or will be exposed as a global attribute.  The only place we have this is at the iosp level in netcdf. The user will have to tell us if the u an v grids are relative
 
-4.  Example Coverage code for times:
+## ExampleCoverage code possibilities:
+4.  
     Coverage c = cv.findCoverage("Temperature_isobaric");
     CoverageCoordSys ccs = c.getCoordSys();
 
@@ -33,4 +34,6 @@
 
 5.  CoverageCoordAxis verticalLevel = ccs.getAxis(AxisType.Pressure)
 
-6.  
+6.   Coverage c = cv.findCoverage("Temperature_isobaric");
+     c.getCoordSys().getHorizCoordSys().getXAxis();
+     c.getCoordSys().getHorizCoordSys().getYAxis();
