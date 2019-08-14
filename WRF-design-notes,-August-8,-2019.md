@@ -42,3 +42,4 @@
 8. Depends of the forcast time and level time, coverage.read(for this time, for this level)
 
 # Required Fields for WRF ungrib processing:
+This link provides the answer: http://www2.mmm.ucar.edu/wrf/users/docs/user_guide_V3/users_guide_chap3.htm#_Required_Meteorological_Fields
