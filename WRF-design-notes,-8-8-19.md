@@ -2,14 +2,14 @@
 | WRF File Identifier | Coverage Object Data         
 |---------------------|---------------------------------|
 | IFV                 | 
-| HDATE               | 
-| XFSCT               |
+| HDATE               | (4)
+| XFSCT               | (4)
 | MAP_SOURCE          | Not Used
 | FIELD               | metgrid name  (2)
 | UNITS               | metgrid units (2) 
 | DESC                | metgrid desc  (2)
-| XLVL                |
-| NX                  | use CoordinateSystem.getHorizontalCoordSys
+| XLVL                | (5)
+| NX                  | (6)
 | NY                  |
 | IPROJ               |
 | <RECORD3>           |
@@ -18,5 +18,19 @@
 
 
 1.
-2.  the metgrid name, units and desc will be populated as coverage attributes from vtable metgrid data. 
+2.  the metgrid name, units and desc will be populated as coverage attributes from vtable metgrid data.
+ 
 3.  Perhaps a command line flag, or will be exposed as a global attribute.  The only place we have this is at the iosp level in netcdf. The user will have to tell us if the u an v grids are relative
+
+4.  Example Coverage code for times:
+    Coverage c = cv.findCoverage("Temperature_isobaric");
+    CoverageCoordSys ccs = c.getCoordSys();
+
+    CoverageCoordAxis theDate = ccs.getAxis(AxisType.RunTime);
+    String HDATE = theDate.getCalendarDateUnit().toString();
+
+    CoverageCoordAxis fcast = ccs.getAxis(AxisType.Time);
+
+5.  CoverageCoordAxis verticalLevel = ccs.getAxis(AxisType.Pressure)
+
+6.  
