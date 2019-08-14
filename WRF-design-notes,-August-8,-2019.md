@@ -40,3 +40,5 @@
 7.   c.getCoordSys().getProjection();
 
 8. Depends of the forcast time and level time, coverage.read(for this time, for this level)
+
+# Required Fields for WRF ungrib processing:
