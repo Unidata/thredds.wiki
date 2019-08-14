@@ -10,8 +10,8 @@
 | DESC                | metgrid desc  (2)
 | XLVL                | (5)
 | NX                  | (6)
-| NY                  |
-| IPROJ               |
+| NY                  | (6)
+| IPROJ               | (7)
 | <RECORD3>           |
 | IS_WIND_EARTH_REL   | (3)
 | SLAB                | Depends of the forcast time and level time, coverage.read(for this time, for this level)
@@ -37,3 +37,4 @@
 6.   Coverage c = cv.findCoverage("Temperature_isobaric");
      c.getCoordSys().getHorizCoordSys().getXAxis();
      c.getCoordSys().getHorizCoordSys().getYAxis();
+7.   c.getCoordSys().getProjection();
