@@ -41,8 +41,13 @@ These are notes from the design meeting, along with new questions/issues:
      c.getCoordSys().getHorizCoordSys().getYAxis();
 7.   c.getCoordSys().getProjection();
 
-8. Depends of the forcast time and level time, coverage.read(for this time, for this level)
+8. Depends of the forcast time and level time,
 
+coverage.readData is the method call:
+~~~
+SubsetParams params = new SubsetParams().set(SubsetParams.timePresent, true).set(SubsetParams.latlonBB, bbox);
+      GeoReferencedArray geo = coverage.readData(params);
+~~~
 # Required Fields for WRF ungrib processing:
 We are going to ensure that the "required fields" are present as coverage objects before we create the intermediate file.  What are those fields?
 
