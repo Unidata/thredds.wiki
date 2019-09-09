@@ -24,7 +24,7 @@ These are notes from the design meeting, along with new questions/issues:
  
 3.  Perhaps a command line flag, or will be exposed as a global attribute.  The only place we have this is at the iosp level in netcdf. The user will have to tell us if the u an v grids are relative, setting to false for the time being.
 
-### ExampleCoverage code ideas:
+### Examples of using the Coverage object:
 
 4.
 ~~~
