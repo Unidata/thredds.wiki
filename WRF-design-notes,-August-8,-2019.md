@@ -4,18 +4,18 @@ These are notes from the design meeting, along with new questions/issues:
 | WRF File Identifier | Coverage Object Data (see notes)        
 |---------------------|---------------------------------|
 | IFV                 | (1)
-| HDATE               | (4)
-| XFSCT               | (4)
-| MAP_SOURCE          | Not Used
 | FIELD               | metgrid name  (2)
 | UNITS               | metgrid units (2) 
 | DESC                | metgrid desc  (2)
+| IS_WIND_EARTH_REL   | (3)
+| HDATE               | (4)
+| XFSCT               | (4)
+| MAP_SOURCE          | (9)
 | XLVL                | (5)
 | NX                  | (6)
 | NY                  | (6)
 | IPROJ               | (7)
-| <RECORD3>           | ?
-| IS_WIND_EARTH_REL   | (3)
+| WRF RECORD 3        | ?
 | SLAB                | (8)
 ## Notes:
 
@@ -61,6 +61,12 @@ LatLonRect bbox = new LatLonRect(new LatLonPointImpl(90, -180), new LatLonPointI
 SubsetParams params = new SubsetParams().set(SubsetParams.timePresent, true).set(SubsetParams.latlonBB, bbox);
 GeoReferencedArray geo = coverage.readData(params);
 ~~~
+
+9.  This is coming from the coverage Collection, representing the whole:
+
+~~~
+CoverageCollection.findAttribute("Originating_or_generating_Center").getStringValue();
+~~~ 
 
 # Required Fields for WRF ungrib processing:
 We are going to ensure that the "required fields" are present as coverage objects before we create the intermediate file.  What are those fields?
