@@ -55,7 +55,7 @@ These are notes from the design meeting, along with new questions/issues:
 ~~~
 
 8.
-Depends of the forcast time and level time,coverage.readData is the method call, this is an example from a netcdf java test driver:
+This depends of the forecast time and level time,<b>coverage.readData</b> is the method call, this is an example from a netcdf java test driver:
 ~~~
 LatLonRect bbox = new LatLonRect(new LatLonPointImpl(90, -180), new LatLonPointImpl(-90, -90));
 SubsetParams params = new SubsetParams().set(SubsetParams.timePresent, true).set(SubsetParams.latlonBB, bbox);
