@@ -1,7 +1,7 @@
 These are notes from the design meeting, along with new questions/issues:
 
 # Mapping to the WRF intermediate file
-| WRF File Identifier | Coverage Object Data         
+| WRF File Identifier | Coverage Object Data (see notes)        
 |---------------------|---------------------------------|
 | IFV                 | (1)
 | HDATE               | (4)
@@ -41,19 +41,27 @@ These are notes from the design meeting, along with new questions/issues:
 ~~~
   CoverageCoordAxis verticalLevel = ccs.getAxis(AxisType.Pressure)
 ~~~
-6.   Coverage c = cv.findCoverage("Temperature_isobaric");
-     c.getCoordSys().getHorizCoordSys().getXAxis();
-     c.getCoordSys().getHorizCoordSys().getYAxis();
-7.   c.getCoordSys().getProjection();
 
-8. Depends of the forcast time and level time,
-
-coverage.readData is the method call, this is an example from test driver:
+6.
 ~~~
-     LatLonRect bbox = new LatLonRect(new LatLonPointImpl(90, -180), new LatLonPointImpl(-90, -90));
+   Coverage c = cv.findCoverage("Temperature_isobaric");
+   c.getCoordSys().getHorizCoordSys().getXAxis();
+   c.getCoordSys().getHorizCoordSys().getYAxis();
+~~~
+
+7.
+~~~
+   c.getCoordSys().getProjection();
+~~~
+
+8.
+Depends of the forcast time and level time,coverage.readData is the method call, this is an example from a netcdf java test driver:
+~~~
+LatLonRect bbox = new LatLonRect(new LatLonPointImpl(90, -180), new LatLonPointImpl(-90, -90));
 SubsetParams params = new SubsetParams().set(SubsetParams.timePresent, true).set(SubsetParams.latlonBB, bbox);
-      GeoReferencedArray geo = coverage.readData(params);
+GeoReferencedArray geo = coverage.readData(params);
 ~~~
+
 # Required Fields for WRF ungrib processing:
 We are going to ensure that the "required fields" are present as coverage objects before we create the intermediate file.  What are those fields?
 
