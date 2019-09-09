@@ -65,9 +65,9 @@ GeoReferencedArray geo = coverage.readData(params);
 # Required Fields for WRF ungrib processing:
 We are going to ensure that the "required fields" are present as coverage objects before we create the intermediate file.  What are those fields?
 
-This link provides the a hint at the [answer](http://www2.mmm.ucar.edu/wrf/users/docs/user_guide_V3/users_guide_chap3.htm#_Required_Meteorological_Fields).
+This link provides the [answer](http://www2.mmm.ucar.edu/wrf/users/docs/user_guide_V3/users_guide_chap3.htm#_Required_Meteorological_Fields).
 
-A more succinct [list](http://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/UNGRIB/ungrib_req_fields.php).
+For a little more information: [list](http://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/UNGRIB/ungrib_req_fields.php).
 
 What needs to be done is see how these match with the Coverage objects.  For example, there are several fields with <b>Temperature</b>. In an example GRIB file, there are "Temperature_isobaric", "Temperature_sigma", "Temperature_tropopause", "Temperature_maximum_wind" among others.
 <ol>
