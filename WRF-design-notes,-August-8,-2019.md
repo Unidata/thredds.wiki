@@ -10,13 +10,13 @@ These are notes from the design meeting, along with new questions/issues:
 | IS_WIND_EARTH_REL   | (3)
 | HDATE               | (4)
 | XFSCT               | (4)
-| MAP_SOURCE          | (9)
 | XLVL                | (5)
 | NX                  | (6)
 | NY                  | (6)
 | IPROJ               | (7)
 | WRF RECORD 3        | ?
 | SLAB                | (8)
+| MAP_SOURCE          | (9)
 ## Notes:
 
 1.  The number 5.
