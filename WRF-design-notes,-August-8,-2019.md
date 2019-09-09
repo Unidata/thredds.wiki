@@ -22,14 +22,12 @@ These are notes from the design meeting, along with new questions/issues:
 1.  The number 5.
 2.  the metgrid name, units and desc will be populated as coverage attributes from vtable metgrid data.
 
-In the WRF file creating, these can be pulled From a Coverage object via the coverages attributes:
+The metgrid info can be pulled From a Coverage object via the attributes within the coverage:
 ~~~
-String attName = "TT";
-  for (Attribute att : cov.getAttributes()) {
-    if (attName.equals(att.getShortName()){
-        attValue.equals(att.getStringValue()))
-     }
-  }
+String attName = "Metgrid_Name";
+  Attribute att = cov.findAttributeIgnoreCase(attName);
+  String nameValue = att.getStringValue();
+
 ~~~
  
 3.  Perhaps a command line flag, or will be exposed as a global attribute.  The only place we have this is at the iosp level in netcdf. The user will have to tell us if the u an v grids are relative, setting to false for the time being.
